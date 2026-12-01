@@ -1,0 +1,18 @@
+# Результати збірки
+target/
+out/
+build/
+*.class
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# VS Code / Eclipse
+.vscode/
+.classpath
+.project
+.settings/
+
+# macOS
+.DS_Store
