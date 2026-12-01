@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>ua.olonets</groupId>
+        <artifactId>pz4-order-system</artifactId>
+        <version>1.0</version>
+    </parent>
+
+    <artifactId>order-app</artifactId>
+    <name>order.app — запуск системи</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>ua.olonets</groupId>
+            <artifactId>order-processing</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ua.olonets</groupId>
+            <artifactId>order-storage</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>ua.olonets</groupId>
+            <artifactId>order-concurrency</artifactId>
+        </dependency>
+        <!-- JavaFaker: випадкові назви, імена, бренди для наповнення об'єктів -->
+        <dependency>
+            <groupId>com.github.javafaker</groupId>
+            <artifactId>javafaker</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Запуск: mvn -q install -DskipTests, потім mvn -q -pl order-app exec:java -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <configuration>
+                    <mainClass>ua.olonets.order.app.Main</mainClass>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
